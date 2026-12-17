@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nama": "Matematika Asyik SD", "jenjang": "SD", "mentor": "Zahra", "jadwal": "Senin dan Rabu, 15.30", "harga": 150000 },
+  { "id": 2, "nama": "IPA Terpadu SMP", "jenjang": "SMP", "mentor": "Suganda", "jadwal": "Selasa dan Kamis, 16.00", "harga": 200000 },
+  { "id": 3, "nama": "English Conversation SMP", "jenjang": "SMP", "mentor": "Andi", "jadwal": "Jumat, 16.00", "harga": 180000 },
+  { "id": 4, "nama": "Matematika Peminatan SMA", "jenjang": "SMA", "mentor": "Zahra", "jadwal": "Selasa dan Kamis, 18.00", "harga": 250000 },
+  { "id": 5, "nama": "Fisika dan Kimia SMA", "jenjang": "SMA", "mentor": "Suganda", "jadwal": "Sabtu, 09.00", "harga": 270000 },
+  { "id": 6, "nama": "Persiapan UTBK", "jenjang": "SMA", "mentor": "Reni", "jadwal": "Minggu, 09.00", "harga": 350000 }
+]

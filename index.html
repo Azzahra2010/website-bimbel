@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pendaftaran bimbingan belajar SD, SMP, dan SMA di Bimbel Cerdas Mandiri.">
+  <title>Bimbel Cerdas Mandiri - Pendaftaran Bimbingan Belajar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="situs">
+    <div class="wadah bar">
+      <a href="#beranda" class="logo">Bimbel Cerdas Mandiri</a>
+      <button id="btnMenu" type="button" aria-label="Buka menu">Menu</button>
+      <nav id="menuNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#mentor">Mentor</a></li>
+          <li><a href="#jadwal">Jadwal</a></li>
+          <li><a href="#daftar">Daftar</a></li>
+          <li><a href="#peserta">Data Peserta</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="wadah">
+        <div>
+          <h1>Belajar terarah bersama mentor yang sabar</h1>
+          <p>Bimbel Cerdas Mandiri membantu siswa SD, SMP, dan SMA memahami pelajaran sekolah dan menyiapkan UTBK dalam kelas kecil. Pilih program, isi formulir, dan jadwal belajarmu langsung terisi.</p>
+          <a href="#daftar" class="btn">Daftar sekarang</a>
+          <a href="#program" class="btn btn-garis">Lihat program</a>
+        </div>
+        <svg viewBox="0 0 200 160" role="img" aria-label="Topi wisuda di atas tumpukan buku">
+          <rect x="30" y="112" width="140" height="26" rx="4" fill="#9C3A52"/>
+          <rect x="45" y="84" width="120" height="26" rx="4" fill="#F7ECEE"/>
+          <rect x="38" y="56" width="130" height="26" rx="4" fill="#C86B83"/>
+          <path d="M104 6 L164 28 L104 50 L44 28 Z" fill="#fff"/>
+          <path d="M74 40 v16 q30 14 60 0 v-16 l-30 12 z" fill="#E6CFD5"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="caradaftar">
+      <div class="wadah">
+        <h2>Cara mendaftar</h2>
+        <ol class="langkah">
+          <li>Pilih program sesuai jenjangmu.</li>
+          <li>Isi formulir pendaftaran dengan data yang benar.</li>
+          <li>Datamu muncul di tabel peserta dan jadwal siap diikuti.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="wadah">
+        <h2>Program belajar</h2>
+        <p class="sub">Data program diambil dari file JSON lewat AJAX tanpa memuat ulang halaman.</p>
+        <div class="filter">
+          <button type="button" class="btn-filter aktif" data-filter="Semua">Semua</button>
+          <button type="button" class="btn-filter" data-filter="SD">SD</button>
+          <button type="button" class="btn-filter" data-filter="SMP">SMP</button>
+          <button type="button" class="btn-filter" data-filter="SMA">SMA</button>
+          <button type="button" class="btn-filter" id="btnMuat">Muat ulang data</button>
+        </div>
+        <p id="statusData" class="status" role="status"></p>
+        <div id="daftarProgram" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="mentor" class="latar">
+      <div class="wadah">
+        <h2>Mentor kami</h2>
+        <p class="sub">Empat mentor yang mengajar dengan contoh sehari-hari.</p>
+        <button type="button" id="btnMentor" class="btn btn-utama btn-kecil">Sembunyikan mentor</button>
+        <div id="daftarMentor" class="grid">
+          <article class="kartu">
+            <div class="avatar">Z</div>
+            <h3>Zahra</h3>
+            <p>Matematika SD dan SMA. Mengubah soal rumit menjadi langkah kecil yang mudah diikuti.</p>
+          </article>
+          <article class="kartu">
+            <div class="avatar">S</div>
+            <h3>Suganda</h3>
+            <p>IPA, Fisika, dan Kimia. Belajar lewat percobaan sederhana dan contoh nyata.</p>
+          </article>
+          <article class="kartu">
+            <div class="avatar">A</div>
+            <h3>Andi</h3>
+            <p>Bahasa Inggris. Fokus pada percakapan dan keberanian berbicara.</p>
+          </article>
+          <article class="kartu">
+            <div class="avatar">R</div>
+            <h3>Reni</h3>
+            <p>Bahasa Indonesia dan persiapan UTBK. Latihan soal dengan pembahasan lengkap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="jadwal">
+      <div class="wadah">
+        <h2>Jadwal kelas</h2>
+        <div class="tabel-wrap">
+          <table>
+            <thead><tr><th>Hari dan jam</th><th>Program</th><th>Mentor</th></tr></thead>
+            <tbody id="tabelJadwal"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar" class="latar">
+      <div class="wadah">
+        <h2>Formulir pendaftaran</h2>
+        <p class="sub">Kolom bertanda <span class="wajib">*</span> wajib diisi.</p>
+        <form id="formDaftar" novalidate>
+          <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+          <input type="text" id="nama" placeholder="Contoh: Siti Aminah">
+          <small class="error" id="errNama"></small>
+
+          <label for="email">Email <span class="wajib">*</span></label>
+          <input type="text" id="email" placeholder="nama@email.com">
+          <small class="error" id="errEmail"></small>
+
+          <label for="telepon">Nomor telepon <span class="wajib">*</span></label>
+          <input type="text" id="telepon" placeholder="08123456789">
+          <small class="error" id="errTelepon"></small>
+
+          <label for="programPilihan">Program <span class="wajib">*</span></label>
+          <select id="programPilihan">
+            <option value="">-- Pilih program --</option>
+          </select>
+          <small class="error" id="errProgram"></small>
+
+          <label for="jadwal">Jadwal (terisi otomatis)</label>
+          <input type="text" id="jadwal" readonly placeholder="Pilih program dulu">
+
+          <label for="catatan">Catatan tambahan</label>
+          <textarea id="catatan" rows="3" placeholder="Misalnya: kelas berapa atau pelajaran yang dirasa sulit"></textarea>
+          <small id="hitungKarakter">0 karakter</small>
+
+          <button type="submit" class="btn btn-utama">Daftar</button>
+        </form>
+        <div id="pesan" class="pesan" role="alert"></div>
+      </div>
+    </section>
+
+    <section id="peserta">
+      <div class="wadah">
+        <h2>Data peserta</h2>
+        <p class="sub">Total peserta terdaftar: <strong id="jumlahPeserta">0</strong></p>
+        <div class="tabel-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Program</th><th>Jadwal</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tabelPeserta"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div class="wadah">
+      <p><strong>Bimbel Cerdas Mandiri</strong></p>
+      <p>Jl. Puloampel Kec. Puloampel</p>
+      <p>Telepon: 0812-8616-9954 | Email: info@bimbelcerdas.id</p>
+      <p>&copy; <span id="tahun"></span> Bimbel Cerdas Mandiri. Proyek UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/jquery-app.js"></script>
+</body>
+</html>
