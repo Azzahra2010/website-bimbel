@@ -44,9 +44,9 @@ bimbel-website/
    (AJAX tidak berjalan kalau file dibuka langsung dengan klik dua kali.)
 
 ## Tautan
-- Website: [ISI LINK GITHUB PAGES]
-- Video tutorial: [ISI LINK VIDEO]
+- Website: [https://azzahra2010.github.io/website-bimbel/]
+- Video tutorial: [https://drive.google.com/file/d/1KtI9kkbDL4RroLKlsQ2FKQyBO9s-qTjN/view?usp=sharing]
 
 ## Screenshot
-![Tampilan komputer](images/screenshot-desktop.png)
-![Tampilan smartphone](images/screenshot-mobile.png)
+![Tampilan komputer](images/desktop.png)
+![Tampilan smartphone](images/mobile.png)
